@@ -1,0 +1,15 @@
+/.bundle/
+/pkg/
+/tmp/
+/coverage/
+/doc/
+*.gem
+Gemfile.lock
+
+# Local credentials — never commit. Use .env.example as the template.
+.env
+.env.*
+!.env.example
+
+# Local Claude Code guidance — not part of the published gem.
+CLAUDE.md
