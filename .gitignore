@@ -13,3 +13,6 @@ Gemfile.lock
 
 # Local Claude Code guidance — not part of the published gem.
 CLAUDE.md
+
+# Local smoke-test scripts that make real API calls — keep out of the gem.
+/scripts/
