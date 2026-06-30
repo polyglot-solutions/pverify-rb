@@ -214,17 +214,21 @@ Raises `PVerify::ResponseError` on a non-2xx response (e.g. an unknown id return
 
 ## Responses
 
-Successful responses are returned as parsed Ruby hashes with **string keys**, exactly as pVerify
-sends them. Note that pVerify uses **camelCase** keys (`requestID`, `apiResponseCode`, `payerName`,
-`planCoverageSummary`, …), even though some documentation lists them in PascalCase. Read fields with
-string keys:
+Successful responses are returned as parsed Ruby hashes with **camelCase string keys**.
+
+pVerify itself is inconsistent — successful responses come back in PascalCase (`RequestID`,
+`APIResponseCode`) while error responses use camelCase (`requestID`, `apiResponseCode`). The client
+normalizes every response (recursively, including nested hashes and arrays) so you always read the
+same casing:
 
 ```ruby
+result["requestID"]
 result["payerName"]
 result.dig("planCoverageSummary", "status")
 ```
 
-A non-JSON or empty body is returned as a raw string.
+The same normalization is applied to the `body` of a `PVerify::ResponseError`. A non-JSON or empty
+body is returned as a raw string, untouched.
 
 ## Error handling
 

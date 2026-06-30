@@ -3,6 +3,7 @@
 require_relative "pverify/version"
 require_relative "pverify/errors"
 require_relative "pverify/configuration"
+require_relative "pverify/response_normalizer"
 require_relative "pverify/client"
 
 # Top-level namespace for the pVerify eligibility client.

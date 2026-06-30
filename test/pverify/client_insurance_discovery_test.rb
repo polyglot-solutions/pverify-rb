@@ -35,8 +35,12 @@ module PVerify
             "patientDOB" => "01/01/1980"
           )
         )
-        .to_return(status: 200, body: JSON.generate(requestID: 467, apiResponseCode: "0"),
-                   headers: { "Content-Type" => "application/json" })
+        # Real success responses are PascalCase; the client normalizes them.
+        .to_return(
+          status: 200,
+          body: JSON.generate(RequestID: 467, APIResponseCode: "0", PayerName: "Aetna"),
+          headers: { "Content-Type" => "application/json" }
+        )
 
       result = build_client.insurance_discovery(
         patientFirstName: "Jane",
@@ -48,6 +52,8 @@ module PVerify
 
       assert_requested(stub)
       assert_equal 467, result["requestID"]
+      assert_equal "0", result["apiResponseCode"]
+      assert_equal "Aetna", result["payerName"]
     end
 
     def test_insurance_discovery_raises_response_error_on_failure
@@ -64,7 +70,7 @@ module PVerify
     def test_insurance_discovery_result_gets_the_summary_by_request_id
       stub = stub_request(:get, "#{BASE_URL}/api/GetInusuranceDiscoverySummaryResponse/467")
         .with(headers: { "Authorization" => "Bearer tok-xyz", "Client-API-Id" => "test-id" })
-        .to_return(status: 200, body: JSON.generate(requestID: 467, payerName: "Aetna"),
+        .to_return(status: 200, body: JSON.generate(RequestID: 467, PayerName: "Aetna"),
                    headers: { "Content-Type" => "application/json" })
 
       result = build_client.insurance_discovery_result(467)

@@ -86,11 +86,11 @@ module PVerify
         raise ResponseError.new(
           "pVerify request to #{path} failed (HTTP #{response.status})",
           status: response.status,
-          body: response.body
+          body: ResponseNormalizer.call(response.body)
         )
       end
 
-      response.body
+      ResponseNormalizer.call(response.body)
     end
 
     def auth_headers

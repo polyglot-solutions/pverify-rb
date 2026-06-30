@@ -31,7 +31,8 @@ module PVerify
       result = build_client.eligibility_summary(payerCode: "00001")
 
       assert_requested(stub)
-      assert_equal "Active", result.dig("PlanCoverageSummary", "Status")
+      # pVerify returns PascalCase on success; the client normalizes to camelCase.
+      assert_equal "Active", result.dig("planCoverageSummary", "status")
     end
 
     def test_raises_response_error_on_a_failed_inquiry
