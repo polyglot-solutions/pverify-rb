@@ -35,10 +35,18 @@ Built entirely on the Ruby standard library — **no runtime dependencies**.
 
 ## Installation
 
-Add to your Gemfile:
+The gem is named `pverify` (the `-rb` in the repository name is not part of the gem name). Add it to
+your Gemfile from the git source:
 
 ```ruby
-gem "pverify"
+# PVerify Integration
+gem "pverify", git: "https://github.com/polyglot-solutions/pverify-rb"
+```
+
+To pin to a branch or release, add `branch:` or `tag:`:
+
+```ruby
+gem "pverify", git: "https://github.com/polyglot-solutions/pverify-rb", branch: "main"
 ```
 
 Then run `bundle install`. Requires Ruby >= 3.1.
